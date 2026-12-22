@@ -21,7 +21,7 @@ jobs:
         if: ${{ env.ACTIVATE_REPLACE == 'true' }}
         run: |
           sed -i -e "s/dirTest: 'tests'/dirTest: '$CUSTOM_DIR'/" ${{ github.workspace }}/scripts/utils.sh \
-          && cat ${{ github.workspace }}/scripts/utils.sh
+          && echo "$(cat ${{ github.workspace }}/scripts/utils.sh)"
         env:
           CUSTOM_DIR: custom
       - run: echo "🍏 This job's status is ${{ job.status }}."
