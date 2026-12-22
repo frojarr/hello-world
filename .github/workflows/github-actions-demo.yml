@@ -21,7 +21,7 @@ jobs:
         id: vars
         if: ${{ env.ACTIVATE_REPLACE == 'true' }}
         run: |
-          sed -i -e "s/dirTest: 'tests'/dirTest: '$CUSTOM_DIR'/" ${{ github.workspace }}/scripts/utils.sh \
+          sed -i "s|dirTest: 'tests'|dirTest: '$CUSTOM_DIR'|" ${{ github.workspace }}/scripts/utils.sh \
           && echo "version=$(cat ${{ github.workspace }}/scripts/utils.sh)" >> $GITHUB_OUTPUT
         env:
           CUSTOM_DIR: custom/data
