@@ -17,6 +17,11 @@ jobs:
       - name: List files in the repository
         run: |
           ls ${{ github.workspace }}
+      - name: List content file
+        id: cat_file
+        run: echo "version_original=$(cat ${{ github.workspace }}/scripts/utils.sh)" >> $GITHUB_OUTPUT
+      - name: Previous test output
+        run: echo ${{ steps.cat_file.outputs.version_original }}
       - name: Replace test
         id: vars
         if: ${{ env.ACTIVATE_REPLACE == 'true' }}
