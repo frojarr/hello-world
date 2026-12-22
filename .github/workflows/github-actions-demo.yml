@@ -24,7 +24,7 @@ jobs:
           sed -i -e "s/dirTest: 'tests'/dirTest: '$CUSTOM_DIR'/" ${{ github.workspace }}/scripts/utils.sh \
           && echo "version=$(cat ${{ github.workspace }}/scripts/utils.sh)" >> $GITHUB_OUTPUT
         env:
-          CUSTOM_DIR: custom
+          CUSTOM_DIR: custom/data
       - name: Test output
         run: echo ${{ steps.vars.outputs.version }}
       - run: echo "🍏 This job's status is ${{ job.status }}."
