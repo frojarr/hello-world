@@ -19,7 +19,8 @@ jobs:
           ls ${{ github.workspace }}
       - name: Replace test
         if: ${{ env.ACTIVATE_REPLACE == 'true' }}
-        run: sed -e "s/dirTest: 'tests'/dirTest: '$CUSTOM_DIR'/" ${{ github.workspace }}/scripts/utils.sh
+        run: |
+          sed -e "s/dirTest: 'tests'/dirTest: '$CUSTOM_DIR'/" ${{ github.workspace }}/scripts/utils.sh
         env:
           CUSTOM_DIR: custom
       - run: echo "🍏 This job's status is ${{ job.status }}."
