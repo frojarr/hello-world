@@ -18,6 +18,7 @@ jobs:
         run: |
           ls ${{ github.workspace }}
       - name: Replace test
+        id: vars
         if: ${{ env.ACTIVATE_REPLACE == 'true' }}
         run: |
           sed -i -e "s/dirTest: 'tests'/dirTest: '$CUSTOM_DIR'/" ${{ github.workspace }}/scripts/utils.sh \
